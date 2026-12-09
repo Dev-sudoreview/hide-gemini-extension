@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hide Gemini</title>
+  <link rel="stylesheet" href="../options/options.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <label class="switch"><input type="checkbox" id="enabled"><span class="name">Hide Gemini everywhere</span></label>
+
+    <p id="unsupported" class="note" hidden>Nothing to do on this tab. If it is a supported Google page, reload it once.</p>
+
+    <div id="page" hidden>
+      <label class="switch"><input type="checkbox" id="paused"><span class="name">Pause on <span id="host"></span></span></label>
+      <p id="summary" class="note"></p>
+      <p id="warning" class="warning" hidden></p>
+      <section class="group" id="features"></section>
+      <button type="button" id="pick">Hide an element…</button>
+      <button type="button" id="undo" hidden>Undo last custom hide</button>
+    </div>
+
+    <p><a href="#" id="options">All settings</a></p>
+  </main>
+  <script src="../js/defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
