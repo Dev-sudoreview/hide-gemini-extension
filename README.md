@@ -91,6 +91,10 @@ This writes one zip per browser to `dist/`.
 
 Based on version 1.4.0 of the extension as shared on the [Linus Tech Tips forum](https://linustechtips.com/), published with the original author's permission. Version 1.5.0 adds the toolbar popup, broken-rule warnings, the element picker and per-browser packages.
 
+## Contributors
+
+- [@AfridexD](https://github.com/AfridexD)
+
 ## Disclaimer
 
 This project is not affiliated with or endorsed by Google. Gemini and Google Workspace are trademarks of Google LLC.
