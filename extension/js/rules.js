@@ -1,11 +1,18 @@
 // Every CSS hide rule, by site and feature. content.js builds the stylesheet
 // from this list and uses the same selectors to count what is being hidden.
+// Several Gmail and Chat class selectors come from Stevo's AI Blocklist
+// (MIT, see THIRD_PARTY_NOTICES.md).
 var HG_RULES = (function () {
   const panel = ['.appsElementsSidekickRoot', '.docsSidekickSideSheetRoot'];
   const entry = '.appsElementsSidekickEntryPointRoot';
   const askWrappers = [
     'div[jscontroller="EdTKdf"]:has(button[aria-label="Ask Gemini"])',
     'div:has(> div[jscontroller="EdTKdf"] button[aria-label="Ask Gemini"])'
+  ];
+
+  const askGemini = [
+    'button[aria-label^="Ask Gemini" i]',
+    '[role="button"][aria-label^="Ask Gemini" i]'
   ];
 
   return {
@@ -48,8 +55,16 @@ var HG_RULES = (function () {
     },
     gmail: {
       panel,
-      askbutton: [entry, ...askWrappers],
+      askbutton: [entry, ...askWrappers, '.e5IPTd'],
+      gmailsummary: [
+        '.eJPjde',  // summary above an open email
+        '.JLWipf',  // AI Overview in mail search
+        '[role="button"][aria-label^="Summarize this email" i]',
+        'button[aria-label^="Summarize this email" i]'
+      ],
+      smartreply: ['.mVCoBd'],
       compose: [
+        '.jKzJCd',  // "Help me write" prompt inside the message box
         '[command="sdt"]',
         'div[role="button"][aria-label^="Help me write" i]',
         'div[role="button"][data-tooltip^="Help me write" i]'
@@ -64,6 +79,37 @@ var HG_RULES = (function () {
         '[role="button"][aria-label="AI Mode" i]',
         'button[aria-label="AI Mode" i]',
         'a[aria-label="AI Mode" i]'
+      ],
+      webonly: [] // handled by a redirect in content.js, not by hiding
+    },
+    chat: {
+      panel,
+      askbutton: [entry, '.rHn5Xc.e5IPTd', ...askGemini],
+      chatai: [
+        '.SDFSsb.oMuP2d:has([role="dialog"][data-promotype="19"])',
+        '.pYTkkf-Bz112c-LgbsSe.sgwC2b.q5K0Kc.sd47rd',
+        'button[aria-label^="Summarize" i]',
+        '[role="button"][aria-label^="Summarize" i]'
+      ]
+    },
+    meet: {
+      panel,
+      askbutton: [entry],
+      // Only buttons that start a Gemini feature. Notices that someone else
+      // is taking AI notes must stay visible.
+      meetai: [
+        ...askGemini,
+        'button[aria-label^="Take notes with Gemini" i]',
+        '[role="button"][aria-label^="Take notes with Gemini" i]'
+      ]
+    },
+    calendar: {
+      panel,
+      askbutton: [entry],
+      calendarai: [
+        ...askGemini,
+        'button[aria-label^="Help me schedule" i]',
+        '[role="button"][aria-label^="Help me schedule" i]'
       ]
     }
   };
@@ -89,5 +135,8 @@ function hgSiteFor(hostname) {
   if (hostname === 'docs.google.com') return 'workspace';
   if (hostname === 'drive.google.com') return 'drive';
   if (hostname === 'mail.google.com') return 'gmail';
+  if (hostname === 'chat.google.com') return 'chat';
+  if (hostname === 'meet.google.com') return 'meet';
+  if (hostname === 'calendar.google.com') return 'calendar';
   return 'search';
 }

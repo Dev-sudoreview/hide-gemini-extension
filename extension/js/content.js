@@ -111,7 +111,8 @@
 
   // Health is kept per browser: { "<site>:<key>": { seen: bool, misses: n } }
   async function recordHealth() {
-    if (!isActive()) return;
+    // Meet's buttons only exist during a call, so absence proves nothing there.
+    if (!isActive() || site === 'meet') return;
     const { health = {} } = await api.storage.local.get('health');
     for (const key of Object.keys(rules)) {
       const path = HG_ALWAYS_PRESENT[key];
@@ -262,8 +263,22 @@
     }
   });
 
+  // ---- Web results only (Search) ----
+  // udm=14 is Google's "Web" view. Searches that already name a view
+  // (Images, News, AI Mode and so on) are left alone.
+  function useWebView() {
+    if (site !== 'search' || location.pathname !== '/search') return;
+    if (!isActive() || !settings.webonly) return;
+    const url = new URL(location.href);
+    const p = url.searchParams;
+    if (!p.has('q') || p.has('udm') || p.has('tbm')) return;
+    p.set('udm', '14');
+    location.replace(url.href);
+  }
+
   // ---- Load and watch settings ----
   function refresh() {
+    useWebView();
     buildCss();
     applyClasses();
     if (isWorkspaceEditor) {
