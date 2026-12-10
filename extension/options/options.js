@@ -17,11 +17,19 @@
       ['drivemenu', 'Right-click menu entry', 'Gemini items in the file context menu.']
     ]},
     { title: 'Gmail', items: [
-      ['compose', '"Help me write"', 'The button in the compose toolbar.']
+      ['compose', '"Help me write"', 'The compose toolbar button and in-message prompt.'],
+      ['gmailsummary', 'AI summaries', 'Summaries above emails and in mail search.'],
+      ['smartreply', 'Suggested replies', 'The one-click reply suggestions under an email.']
     ]},
     { title: 'Google Search', items: [
       ['overview', 'AI Overview', 'The AI answer block above results.'],
-      ['aimode', '"AI Mode" button and tab', 'Entry points to AI Mode.']
+      ['aimode', '"AI Mode" button and tab', 'Entry points to AI Mode.'],
+      ['webonly', 'Web results only', 'Off by default. Opens searches in the plain "Web" view, without AI Overview or other extra boxes.']
+    ]},
+    { title: 'Chat, Meet and Calendar', items: [
+      ['chatai', 'Chat AI summaries', 'Summarize buttons and prompts in Google Chat.'],
+      ['meetai', 'Meet Gemini buttons', '"Ask Gemini" and "Take notes with Gemini".'],
+      ['calendarai', 'Calendar Gemini buttons', '"Ask Gemini" and "Help me schedule".']
     ]}
   ];
 
